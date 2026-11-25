@@ -3,9 +3,8 @@ def payoff(my_move, their_move):
     points = {("C", "C"): 3, ("C", "D"): 0, ("D", "C"): 5, ("D", "D"): 1}
     return points[(my_move, their_move)]
 
-if __name__ == "_main_":
+if __name__ == "__main__":
     print(payoff("C", "C"))
     print(payoff("C", "D"))
     print(payoff("D", "C"))
     print(payoff("D", "D"))
-    
