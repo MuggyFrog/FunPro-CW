@@ -3,8 +3,29 @@ def payoff(my_move, their_move):
     points = {("C", "C"): 3, ("C", "D"): 0, ("D", "C"): 5, ("D", "D"): 1}
     return points[(my_move, their_move)]
 
+def play_match(strategy_a, strategy_b, rounds):
+    """Counts rounds and keeps score history"""
+    history_a = []
+    history_b = []
+    score_a = 0
+    score_b = 0
+    for round_number in range(rounds):
+        move_a = strategy_a(history_a, history_b)
+        move_b = strategy_b(history_b, history_a)
+        score_a += payoff(move_a, move_b)
+        score_b += payoff(move_b, move_a)
+        history_a.append(move_a)
+        history_b.append(move_b)
+    return score_a, score_b
+
+
 if __name__ == "__main__":
     print(payoff("C", "C"))
     print(payoff("C", "D"))
     print(payoff("D", "C"))
     print(payoff("D", "D"))
+
+if __name__ == "__main__":
+    from characters import detective, forgiver
+    print(play_match(detective, forgiver, 5)) 
+    print(play_match(detective, forgiver, 10))
