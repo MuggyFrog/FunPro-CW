@@ -1,5 +1,5 @@
 def payoff(my_move, their_move):
-    """Return my points for one round """
+    """Return my points for one round"""
     points = {("C", "C"): 3, ("C", "D"): 0, ("D", "C"): 5, ("D", "D"): 1}
     return points[(my_move, their_move)]
 
@@ -24,8 +24,6 @@ if __name__ == "__main__":
     print(payoff("C", "D"))
     print(payoff("D", "C"))
     print(payoff("D", "D"))
-
-if __name__ == "__main__":
+    
     from characters import detective, forgiver
-    print(play_match(detective, forgiver, 5)) 
     print(play_match(detective, forgiver, 10))
