@@ -1,4 +1,4 @@
-from FoP.CourseWork.strategies import bandit, mirror, saint
+from FoP.CourseWork.strategies import bandit, mirror, saint, grudge
 
 
 def payoff(my_move, their_move):
@@ -37,3 +37,6 @@ if __name__ == "__main__":
     print(list(strategies))
     print(play_match(strategies['mirror'], strategies['bandit'], 10))
     print(play_match(strategies["mirror"], strategies["bandit"], 10))
+
+    print(strategies['grudge'](['C', 'C', 'C' ], ["C", "D", "C"]))
+    print(play_match(strategies['grudge'], detective, 10))
