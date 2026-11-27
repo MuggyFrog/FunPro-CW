@@ -1,4 +1,4 @@
-from FoP.CourseWork.strategies import bandit, mirror, saint, grudge
+
 
 
 def payoff(my_move, their_move):
