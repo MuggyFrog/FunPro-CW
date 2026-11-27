@@ -40,3 +40,4 @@ if __name__ == "__main__":
 
     print(strategies['grudge'](['C', 'C', 'C' ], ["C", "D", "C"]))
     print(play_match(strategies['grudge'], detective, 10))
+    print(play_match(strategies['coin'], detective, 10))
