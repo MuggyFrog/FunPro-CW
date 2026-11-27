@@ -1,3 +1,3 @@
-def strategy(my_move, their_move):
-    """Always Defects"""
-    return  "D"
+def strategy(my_moves, their_moves):
+    """Bandit always Defects"""
+    return "D"
