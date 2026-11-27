@@ -1,3 +1,6 @@
+from FoP.CourseWork.strategies import bandit, mirror, saint
+
+
 def payoff(my_move, their_move):
     """Return my points for one round"""
     points = {("C", "C"): 3, ("C", "D"): 0, ("D", "C"): 5, ("D", "D"): 1}
@@ -28,3 +31,9 @@ if __name__ == "__main__":
 
     from characters import detective, forgiver
     print(play_match(detective, forgiver, 10))
+
+    from strategy_loader import load_strategies
+    strategies = load_strategies()
+    print(list(strategies))
+    print(play_match(strategies['mirror'], strategies['bandit'], 10))
+    print(play_match(strategies["mirror"], strategies["bandit"], 10))
