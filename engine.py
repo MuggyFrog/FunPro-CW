@@ -1,5 +1,3 @@
-from FoP.CourseWork.strategies import bandit
-
 
 def payoff(my_move, their_move):
     """Return my points for one round"""
@@ -22,6 +20,7 @@ def play_match(strategy_a, strategy_b, rounds):
         history_b.append(move_b)
     return score_a, score_b
 
+
 def run_tournament(strategies, rounds):
     """play every strategies on the tournament once and return {name: total}."""
     names = list(strategies)
@@ -37,7 +36,17 @@ def run_tournament(strategies, rounds):
             totals[name_b] += score_b
 
     return totals
+def rank_table(totals):
+    """returns a list of name, total pairs then willsort from highest to lowest"""
+    return sorted(totals.items(), key= lambda keyvalue:(-keyvalue[1], keyvalue[0]))
 
+
+def print_league_table(totals):
+    """Prints league table highest value first"""
+    place = 1
+    for name, total in rank_table(totals):
+        print(f"{place}. {name} {total}")
+        place += 1
 
 
 if __name__ == "__main__":
@@ -60,4 +69,5 @@ if __name__ == "__main__":
     print(play_match(strategies['coin'], detective, 10))
     three = {'saint': strategies['saint'], 'bandit': strategies['bandit'], 'mirror': strategies['mirror']}
     print(run_tournament(three, 10))
+    print_league_table(run_tournament(strategies, 100))
 
