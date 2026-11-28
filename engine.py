@@ -1,4 +1,7 @@
 
+import csv
+import json
+
 def payoff(my_move, their_move):
     """Return my points for one round"""
     points = {("C", "C"): 3, ("C", "D"): 0, ("D", "C"): 5, ("D", "D"): 1}
@@ -21,7 +24,7 @@ def play_match(strategy_a, strategy_b, rounds):
     return score_a, score_b
 
 
-def run_tournament(strategies, rounds):
+def run_tournament(strategies, rounds, result=None):
     """play every strategies on the tournament once and return {name: total}."""
     names = list(strategies)
     totals = {}
@@ -34,8 +37,11 @@ def run_tournament(strategies, rounds):
             score_a, score_b = play_match(strategies[name_a], strategies[name_b], rounds)
             totals[name_a] += score_a
             totals[name_b] += score_b
-
+            if result is not None:
+                result.append([name_a, name_b, score_a, score_b])
     return totals
+
+
 def rank_table(totals):
     """returns a list of name, total pairs then willsort from highest to lowest"""
     return sorted(totals.items(), key= lambda keyvalue:(-keyvalue[1], keyvalue[0]))
@@ -47,6 +53,18 @@ def print_league_table(totals):
     for name, total in rank_table(totals):
         print(f"{place}. {name} {total}")
         place += 1
+
+
+# CSV part
+
+
+def save_match_result(results, filename="matches.csv"):
+    """writes one row per match to a CSV file, with main row"""
+    with open("matches.csv", "w", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(["player_a", "player_b", "score_a", "score_b"])
+        for row in results:
+            writer.writerow(row)
 
 
 if __name__ == "__main__":
