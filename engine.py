@@ -1,4 +1,4 @@
-
+from FoP.CourseWork.strategies import bandit
 
 
 def payoff(my_move, their_move):
@@ -22,6 +22,23 @@ def play_match(strategy_a, strategy_b, rounds):
         history_b.append(move_b)
     return score_a, score_b
 
+def run_tournament(strategies, rounds):
+    """play every strategies on the tournament once and return {name: total}."""
+    names = list(strategies)
+    totals = {}
+    for name in names:
+        totals[name] = 0
+    for i in range(len(names)):
+        for j in range(i + 1 , len(names)):
+            name_a = names[i]
+            name_b = names[j]
+            score_a, score_b = play_match(strategies[name_a], strategies[name_b], rounds)
+            totals[name_a] += score_a
+            totals[name_b] += score_b
+
+    return totals
+
+
 
 if __name__ == "__main__":
     print(payoff("C", "C"))
@@ -41,3 +58,6 @@ if __name__ == "__main__":
     print(strategies['grudge'](['C', 'C', 'C' ], ["C", "D", "C"]))
     print(play_match(strategies['grudge'], detective, 10))
     print(play_match(strategies['coin'], detective, 10))
+    three = {'saint': strategies['saint'], 'bandit': strategies['bandit'], 'mirror': strategies['mirror']}
+    print(run_tournament(three, 10))
+
