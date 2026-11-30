@@ -73,11 +73,19 @@ def save_league_table(totals, filename="league_table.json"):
         json.dump(totals, file)
 
 
-# def load__league_table(filename="league_tab;e.json"):
-#     """open the saved totals then return {} if the file is missin or corrupt"""
-#     try:
-#         with open(filename) as file:
-#             return
+def load__league_table(filename="league_table.json"):
+    """open the saved totals then return {} if the file is missin or corrupt"""
+    try:
+        with open(filename) as file:
+            return json.load(file)
+    except FileNotFoundError:
+        print('No saved league table yet.')
+        return {}
+    except json.JSONDecodeError:
+        print('The league table file is corrupt and was ignored.')
+        return {}
+
+    
 if __name__ == "__main__":
     print(payoff("C", "C"))
     print(payoff("C", "D"))
