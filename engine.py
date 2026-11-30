@@ -60,7 +60,7 @@ def print_league_table(totals):
 
 def save_match_result(results, filename="matches.csv"):
     """writes one row per match to a CSV file, with main row"""
-    with open("matches.csv", "w", newline="") as file:
+    with open(filename, "w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["player_a", "player_b", "score_a", "score_b"])
         for row in results:
@@ -73,7 +73,7 @@ def save_league_table(totals, filename="league_table.json"):
         json.dump(totals, file)
 
 
-def load__league_table(filename="league_table.json"):
+def load_league_table(filename="league_table.json"):
     """open the saved totals then return {} if the file is missin or corrupt"""
     try:
         with open(filename) as file:
@@ -108,3 +108,11 @@ if __name__ == "__main__":
     print(run_tournament(three, 10))
     print_league_table(run_tournament(strategies, 100))
 
+    
+    # CSV test
+    results = []
+    totals = run_tournament(strategies, 10, results)
+    save_match_result(results)
+    save_league_table(totals)
+    print(load_league_table())
+    print(load_league_table('missing.json'))
