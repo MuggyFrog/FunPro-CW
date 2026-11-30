@@ -67,6 +67,17 @@ def save_match_result(results, filename="matches.csv"):
             writer.writerow(row)
 
 
+def save_league_table(totals, filename="league_table.json"):
+    """saves total dictionary to json file"""
+    with open(filename, "w") as file:
+        json.dump(totals, file)
+
+
+# def load__league_table(filename="league_tab;e.json"):
+#     """open the saved totals then return {} if the file is missin or corrupt"""
+#     try:
+#         with open(filename) as file:
+#             return
 if __name__ == "__main__":
     print(payoff("C", "C"))
     print(payoff("C", "D"))
