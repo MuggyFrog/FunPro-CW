@@ -8,21 +8,6 @@ def payoff(my_move, their_move):
     return points[(my_move, their_move)]
 
 
-def play_match(strategy_a, strategy_b, rounds):
-    """play whole match and return, counts rounds and keeps score history"""
-    history_a = []
-    history_b = []
-    score_a = 0
-    score_b = 0
-    for round_number in range(rounds):
-        move_a = strategy_a(history_a, history_b)
-        move_b = strategy_b(history_b, history_a)
-        score_a += payoff(move_a, move_b)
-        score_b += payoff(move_b, move_a)
-        history_a.append(move_a)
-        history_b.append(move_b)
-    return score_a, score_b
-
 #  classes playing matches
 class Match:
     """one match between two strategies {payers, histories and scores """
@@ -47,6 +32,11 @@ class Match:
             self.history_a.append(move_a)
             self.history_b.append(move_b)
         return self.score_a, self.score_b
+def play_match(strategy_a, strategy_b, rounds):
+    """Ppay a whole match and return (score_a, score_b)."""
+    match = Match(strategy_a, strategy_b, rounds)
+    return match.play()
+
 
 def run_tournament(strategies, rounds, result=None):
     """play every strategies on the tournament once and return {name: total}."""
