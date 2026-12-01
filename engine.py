@@ -37,6 +37,17 @@ class Match:
         self.score_b = 0
 
 
+    def play(self):
+        """plays all rounds and return scores(score_a, score_B)"""
+        for round_number in range(self.rounds):
+            move_a = self.strategy_a(self.history_a, self.history_b)
+            move_b = self.strategy_b(self.history_b, self.history_a)
+            self.score_a += payoff(move_a, move_b)
+            self.score_b += payoff(move_b, move_a)
+            self.history_a.append(move_a)
+            self.history_b.append(move_b)
+        return self.score_a, self.score_b
+
 def run_tournament(strategies, rounds, result=None):
     """play every strategies on the tournament once and return {name: total}."""
     names = list(strategies)
