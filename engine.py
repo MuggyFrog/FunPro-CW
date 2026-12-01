@@ -23,6 +23,19 @@ def play_match(strategy_a, strategy_b, rounds):
         history_b.append(move_b)
     return score_a, score_b
 
+#  classes playing matches
+class Match:
+    """one match between two strategies {payers, histories and scores """
+    def __init__(self, strategy_a, strategy_b, rounds):
+        """keeps the two palyer and the number of rounds"""
+        self.strategy_a = strategy_a
+        self.strategy_b = strategy_b
+        self.rounds = rounds
+        self.history_a = []
+        self.history_b = []
+        self.score_a = 0
+        self.score_b = 0
+
 
 def run_tournament(strategies, rounds, result=None):
     """play every strategies on the tournament once and return {name: total}."""
@@ -108,7 +121,10 @@ if __name__ == "__main__":
     print(run_tournament(three, 10))
     print_league_table(run_tournament(strategies, 100))
 
-    
+    # class test
+    m = Match(strategies['saint'], strategies['bandit'], 10)
+    print(m.play())
+
     # CSV test
     results = []
     totals = run_tournament(strategies, 10, results)
