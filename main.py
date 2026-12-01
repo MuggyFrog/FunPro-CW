@@ -2,7 +2,7 @@
 
 from engine import (load_league_table, print_league_table,
                     run_tournament, save_league_table,
-                    save_match_result)
+                    save_match_result, Match)
 from strategy_loader import load_strategies
 
 def ask_number(prompt, low, high):
@@ -12,7 +12,14 @@ def ask_number(prompt, low, high):
         if answer.isdigit() and low <= int(answer) <= high:
             return int(answer)
         print(f'Please type a number from {low} to {high}."')
-
+def ask_strategy(prompt, strategies):
+    """ask until the user type the name of leaded strategy"""
+    while True:
+        name = input(prompt).strip()
+        if name in strategies:
+            return name
+        else:
+            print("Unknown strategy choose from strategy folder")
 
 def main():
     """keep menu until the user choose quit"""
@@ -41,8 +48,14 @@ def main():
                 print("No league table yet. Run a tournament first.")
             else:
                 print_league_table(totals)
-        else:
-            print('Not ready yet.')
+        elif choice == 3:
+            name_a = ask_strategy("First strategy:", strategies)
+            name_b = ask_strategy("Second strategy:", strategies)
+            rounds = ask_number("How many rounds (1-1000)?", 1, 1000)
+            match = Match(strategies[name_a], strategies[name_b], rounds)
+            score_a, score_b = match.play()
+            print(f'{name_a}{score_a} : {score_b} {name_b}')
+
 
 if __name__ == '__main__':
     main()
