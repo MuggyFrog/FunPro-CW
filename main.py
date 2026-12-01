@@ -1,6 +1,5 @@
 # the menu program
 
-
 from engine import load_league_table, print_league_table
 
 
@@ -29,3 +28,5 @@ def main():
         else:
             print('Not ready yet.')
 
+if __name__ == '__main__':
+    main()
