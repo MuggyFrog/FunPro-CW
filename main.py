@@ -54,7 +54,7 @@ def main():
             rounds = ask_number("How many rounds (1-1000)?", 1, 1000)
             match = Match(strategies[name_a], strategies[name_b], rounds)
             score_a, score_b = match.play()
-            print(f'{name_a}{score_a} : {score_b} {name_b}')
+            print(f'{name_a} {score_a} : {score_b} {name_b}')
 
 
 if __name__ == '__main__':

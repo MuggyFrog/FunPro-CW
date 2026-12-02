@@ -1,6 +1,6 @@
 player_a,player_b,score_a,score_b
 Strategy_Accountant,bandit,8,18
-Strategy_Accountant,coin,26,26
+Strategy_Accountant,coin,20,25
 Strategy_Accountant,grudge,30,30
 Strategy_Accountant,mirror,30,30
 Strategy_Accountant,saint,30,30
@@ -8,9 +8,9 @@ bandit,coin,26,6
 bandit,grudge,14,9
 bandit,mirror,14,9
 bandit,saint,50,0
-coin,grudge,17,27
-coin,mirror,26,21
-coin,saint,42,12
+coin,grudge,12,27
+coin,mirror,14,9
+coin,saint,40,15
 grudge,mirror,30,30
 grudge,saint,30,30
 mirror,saint,30,30
